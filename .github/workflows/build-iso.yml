@@ -1,0 +1,32 @@
+name: Build LunariaGlass OS ISO
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ISO build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin \
+            mtools dosfstools cpio gzip curl ca-certificates
+
+      - name: Build RootFS, Custom Initramfs & Bootable ISO
+        run: |
+          chmod +x scripts/build_iso.sh
+          sudo ./scripts/build_iso.sh
+
+      - name: Upload LunariaGlass Bootable ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: lunariaglass-os-amd64
+          path: out/lunariaglass-os-amd64.iso
+          if-no-files-found: error

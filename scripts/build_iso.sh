@@ -43,8 +43,8 @@ chroot "${ROOTFS}" /sbin/apk add --no-cache \
   eudev udev-init-scripts dbus \
   xorg-server xf86-video-vesa xf86-video-fbdev xf86-video-vmware xf86-input-libinput \
   xinit xrandr xsetroot xrdb mesa-dri-gallium \
-  openbox picom unclutter \
-  python3 py3-tkinter py3-pillow \
+  openbox picom \
+  python3 python3-tkinter tcl tk \
   ttf-dejavu font-noto \
   alsa-utils bash coreutils util-linux
 
@@ -78,7 +78,7 @@ EOF
 
 cat > "${ROOTFS}/root/.profile" <<'EOF'
 if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-  exec startx -- -nocursor vt1 >/tmp/xorg.log 2>&1
+  exec startx -- vt1 >/tmp/xorg.log 2>&1
 fi
 EOF
 
